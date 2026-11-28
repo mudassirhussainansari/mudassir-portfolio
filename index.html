@@ -114,16 +114,43 @@ a{color:var(--gold)}
 .topnav a:hover{color:var(--gold)}
 .topnav a.active{color:#040b20;background:var(--gold)}
 .topbar .btn{min-height:42px;padding:9px 20px;font-size:.88rem;flex:none}
+.menu-btn{display:none;width:48px;height:48px;flex:none;margin-left:auto;border-radius:14px;border:1px solid var(--edge-gold);background:rgba(255,255,255,.05);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.menu-btn svg{width:24px;height:24px}
+.menu-btn:active{transform:scale(.94)}
+.menu-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (max-width:860px){
   .topnav{display:none}
-  .topbar-in{padding-left:18px}
+  .topbar-in{padding:8px 8px 8px 18px;gap:10px}
+  .menu-btn{display:flex}
+  .topbar .btn{margin-left:0}
 }
-.mobile-nav{display:none}
-@media (max-width:860px){
-  .mobile-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:1120px;margin:10px auto 0;padding:8px;border-radius:18px;background:rgba(6,15,38,.55);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-  .mobile-nav a{color:var(--ink-soft);text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
-  .mobile-nav a.active{color:#040b20;background:var(--gold)}
+@media (max-width:480px){
+  .topbar .btn{display:none}
+  .brand{font-size:1.02rem}
 }
+/* ---------- mobile sidebar (glass slide-in) ---------- */
+body.nav-open{overflow:hidden}
+.sidebar-backdrop{position:fixed;inset:0;z-index:80;background:rgba(2,6,19,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.sidebar-backdrop.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(330px,88vw);max-width:100vw;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(7,17,42,.86);border-left:1px solid var(--edge-gold);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:-24px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .42s var(--ease);visibility:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sidebar.open{transform:translateX(0);visibility:visible}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 16px;border-bottom:1px solid var(--edge)}
+.sidebar-head .brand{font-size:1.08rem}
+.sidebar-close{width:48px;height:48px;flex:none;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sidebar-close svg{width:22px;height:22px}
+.sidebar-close:active{transform:scale(.94)}
+.sidebar-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sidebar-nav{display:flex;flex-direction:column;gap:6px;padding:18px 0 6px}
+.sidebar-link{display:flex;align-items:center;gap:14px;min-height:52px;padding:12px 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1rem;border:1px solid transparent;transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sidebar-link .ic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--gold-dim);border:1px solid var(--edge-gold);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.sidebar-link .ic svg{width:20px;height:20px}
+.sidebar-link:hover,.sidebar-link:focus-visible{border-color:var(--edge-gold);color:var(--gold);outline:none}
+.sidebar-link.active{background:var(--gold);color:#040b20}
+.sidebar-link.active .ic{background:rgba(4,11,32,.14);border-color:rgba(4,11,32,.25);color:#040b20}
+.sidebar-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:20px;border-top:1px solid var(--edge)}
+.sidebar-actions .btn{width:100%;min-height:52px}
+.sidebar-meta{margin:16px 4px 0;font-size:.82rem;line-height:1.55;color:var(--ink-faint);text-align:center}
+@media (min-width:861px){.sidebar,.sidebar-backdrop{display:none}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;display:grid;gap:48px;align-items:center;padding:168px 0 30px;min-height:100vh;align-content:center;cursor:grab;touch-action:pan-y}
@@ -333,7 +360,63 @@ html.rv-on .rv.noanim,html.rv-on .rvg.noanim,html.rv-on .rvg.noanim>*{transition
 .lg.lg-on::before{opacity:1;transform:scale(1.9);transition:opacity .16s ease-out,transform .5s var(--ease)}
 .lg.lg-on{transform:scale(.94)!important;filter:brightness(1.12) saturate(1.15);transition:transform .11s ease-out,filter .12s ease-out!important}
 .lg.lg-rel{transition:transform .55s var(--spring),filter .45s var(--ease)}
-.btn,.chip,.topnav a,.mobile-nav a,.icon-btn,.c-row,.todo-row .del,.todo-row .t{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.chip,.topnav a,.sidebar-link,.menu-btn,.sidebar-close,.icon-btn,.c-row,.todo-row .del,.todo-row .t{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* ---------- fully responsive hardening ---------- */
+html,body{max-width:100vw}
+.wrap,.hero,section,footer{min-width:0}
+.hero-copy,.card,.proj,.t-item,.c-row{min-width:0}
+h1,h2,h3,p,dd,dt{overflow-wrap:break-word}
+input,textarea,select{font-size:16px}
+.demo input{font-size:16px}
+.demo-log,.file{overflow-wrap:anywhere}
+@media (max-width:919px){
+  .hero{padding:118px 0 10px;gap:30px;min-height:0}
+  .hero h1{font-size:clamp(2.45rem,11vw,3.4rem)}
+  .hero-tag{font-size:1.08rem}
+  .hero-sub{font-size:.97rem;line-height:1.7}
+  .tilt-wrap{max-width:440px;margin:0 auto;width:100%}
+  .drag-hint{margin-top:20px}
+  .stats{margin-top:36px}
+}
+@media (min-width:640px) and (max-width:1023px){
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .proj-grid .proj:nth-child(2){margin-top:0}
+  .about-grid{grid-template-columns:.9fr 1.1fr}
+  .about-grid .card{margin-top:0}
+  .contact-grid{grid-template-columns:1fr 1.2fr}
+  .contact-grid form{margin-top:0}
+}
+@media (max-width:639px){
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .hero-social{justify-content:flex-start}
+  .about-actions{flex-direction:column;align-items:stretch}
+  .about-actions .btn{width:100%}
+  .proj-links{flex-direction:column}
+  .proj-links .btn{width:100%;min-width:0}
+  .demo-actions{flex-direction:column}
+  .demo-actions .btn{width:100%;min-width:0}
+  .todo-add{flex-wrap:wrap}
+  .todo-add input{flex:1 1 100%}
+  .todo-add .btn{width:100%}
+  .github-line{margin-left:0}
+  .github-line .btn{width:100%}
+  #skills .sec-head,#experience .sec-head{margin-left:0}
+  .fact{flex-direction:column;gap:2px}
+  .fact dd{text-align:left}
+  .stat{padding:20px 16px}
+  .stat b{font-size:1.9rem}
+  .photo-card{padding:10px}
+  .photo-caption{gap:8px}
+  .c-row{padding:15px 16px}
+  footer .foot-pill{display:block;padding:16px 18px}
+}
+@media (max-width:380px){
+  .wrap{padding:0 14px}
+  .stats{grid-template-columns:1fr}
+  .eyebrow{letter-spacing:.14em;font-size:.68rem}
+}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -358,15 +441,30 @@ html.rv-on .rv.noanim,html.rv-on .rvg.noanim,html.rv-on .rvg.noanim>*{transition
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
     <a class="btn btn-gold" href="#contact">Hire Me</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   </div>
-  <nav class="mobile-nav" aria-label="Sections">
-    <a href="#about" data-nav="about">About</a>
-    <a href="#skills" data-nav="skills">Skills</a>
-    <a href="#projects" data-nav="projects">Projects</a>
-    <a href="#experience" data-nav="experience">Experience</a>
-    <a href="#contact" data-nav="contact">Contact</a>
-  </nav>
 </header>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<aside class="sidebar" id="sidebar" aria-hidden="true" aria-label="Menu">
+  <div class="sidebar-head">
+    <a class="brand" href="#home">Mudassir Ansari<i>.</i></a>
+    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="sidebar-nav" aria-label="Sections">
+    <a class="sidebar-link" href="#home" data-nav="home"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"/></svg></span>Home</a>
+    <a class="sidebar-link" href="#about" data-nav="about"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg></span>About</a>
+    <a class="sidebar-link" href="#skills" data-nav="skills"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 7.1L3 12l5.2 4.9 1.7-1.8L6.4 12l3.5-3.1-1.7-1.8zm7.6 0l-1.7 1.8 3.5 3.1-3.5 3.1 1.7 1.8L21 12l-5.2-4.9zM13.4 4.6l-2.8 14.8-1.9-.4 2.8-14.8 1.9.4z"/></svg></span>Skills</a>
+    <a class="sidebar-link" href="#projects" data-nav="projects"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg></span>Projects</a>
+    <a class="sidebar-link" href="#experience" data-nav="experience"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 3-3 3 3 0 0 1 3 3v1h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5zm2 0h2V5a1 1 0 0 0-2 0v1zm-8 6v2c2.4 1.2 5.4 2 9 2s6.6-.8 9-2v-2c-2.4 1.2-5.4 2-9 2s-6.6-.8-9-2z"/></svg></span>Experience</a>
+    <a class="sidebar-link" href="#contact" data-nav="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm8 7L4.5 8h15L12 13z"/></svg></span>Contact</a>
+  </nav>
+  <div class="sidebar-actions">
+    <a class="btn btn-gold" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z"/></svg> Hire Me</a>
+    <a class="btn btn-ghost" href="data:application/octet-stream;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoTXVkYXNzaXIgSHVzc2FpbiBBbnNhcmkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjExMjcyMzM1MDUrMDUnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjExMjcyMzM1MDUrMDUnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKE11ZGFzc2lyIEh1c3NhaW4gQW5zYXJpIC0gUHl0aG9uIEZ1bGwgU3RhY2sgRGV2ZWxvcGVyKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyNDk5Cj4+CnN0cmVhbQpHYXVgVT5CQWReJ1JuQjMzKTpSS0puK1RYR2I3UzZCc1EhY18iS09pMD5cS3RgYFQ8UVA7OlQvaF1xcktmZz04WFloYGgmKjZYWW5qbmxjNVVfJ2QjUyFgKmwkSyxBI2s+cWVCIjRLN0FjZ2tJaSRfdXQ+Vl9fNDVrbkQ4NTRrR0JvaG0qI0AlcSE0T01xQjw9JyFOQFJrUD1vO0czclZuIjFeRC8uN3BxKSRlI2luaHVOIzEnYHBOX25TUDxHIj9xaUEsQT5uRSZRT11dXEJePjU0Rm9lbVc4dWpSb0lsVTIhMWopL2RDPFFScWlIQGxIWTs5LidvcUJrNCxFOSxYckJAcjcsJGcuaipkU1VrTkdQVF5PI3FVUFJELmZEVVlGUWkkc1hwUiV1UWRKa05PXFl1aWRncyQvZCVMK0I6UF87YnUyYClKbjlHOygoNFZMV20/Y0MkZzc/PyFwTWY6bV1DWkArcm9SbGRYQGxLOm5TQE5vXE0sUkN0bWAlTm1WVXJiWl1EN0hAZ0VfR0BnZFlPbDYpZkNncDtmcTlFSjNfSEw0KzNVanFgYGs9J2o3aUBhYzcrQGJ0ajY0amZvUFgnb3A8c0giJUBdb1VrOy8zQTciM2siM2hUSnEocC5PQnU9O2g0UUg4Xzopc1IxVHFqSURccCxPazFDM1kqJ0xLYWhWaUlwSFRkW2MxOlctUF04M1ZqVVlDKTc1P3MwcFBGSUApXyhBPkVndGBGWkohTUZyQCYtLkA7QW1sN0I3L2U9Oy89MDlULVwqKCdtS2JKZGQ/PEorPCQ7OE5yWi5SOkwqaSVUNzs9WFVNJyQsPDckNDZeWDo0NEtLVnNQTGFxSU1BKG5gbyZbbVdqIl8lc3RXXnE4by4pZHRtUURCJWkvZFg7VkdgM0pCbSJnZU07JU8hJW9wZSwyMTQ2MnRsL3NHL2hAQU9hYV1ALlM6KTs1JmpXUnE6UHFGPyI2MWE2cCg5Y0hmTjdaTj9dR3NabkImbCwyY3EsWV0zZWIsK089aEVwVipOZV4qdCZDN2YqZXNsPjRnZTRaKXU4PDU4N0l0aT1TZktOJSwjXiZbPDFYXjssKTNRN1dtKzNrYEpYNEdARGtUQjxEJzxZYytwbFpmSk5iNFQoO09EN29JQEtuWkM2KnE9TDlaMCZBVk5OQUtfNGZlZiksNWZxZXNETkxwJUQ7YDxkNSxzYFpwbEtFY1pSaEJzUDBfSCFfMDY6PWZnX01TKEFxLSE3UGtWNXRibUlLZXRbYGlVMEE+PVRzUF1gVy1tTE5SXVJXOFg7VGVCLEg6LCZQNFRULnViXFBpOmlmYE5WVzpGWDk1PlA/L1tlTFY5Y2tkXVFGTVk5c2tUM1c7JVFcV0FaMDNZaSI/WzdEImgwUVVVSEJ1ajZVRGVzSTJQWywldTwqM0opNkgmLmNuZ1twWVFfSyNGXDUhJVBvR2lAYFpXUzViSCc4LS5vOV86dWs1T1dyNlosa1IwNzJqVU5lKj5mN0ViM15rSmdbKmpzJiJaSCJFZD0pPGlRZlVvcSFGT11fbVpvLjVXIStrP1RpZl5mMGFMXCkhVFhBWWNIQWkuVWU7VTtbQkc5Ty4sX04nKDBKbCdCP1NWXD0yJUNGN09DR0MxSjJOQF1cKjAibCtwVlRqbFYtVjo/SElDbGReIlcpZiRaPTRxV25uWjdEUGYsMGVuWkYtKGFXOXEodE1vVGojXC9PIVBgVy5uVjA+Y0lASE9uPiJfcipFL3M+XHFOV1tWRz4nL0wpRk9sJD4uQU5mQkAmSkhgL3FWKE9uPHNIbGdAZ0AqYSNnYWk2XFFnQFlcLVA3ayQ+WUBMMlJCLVBbWyIhMCFnKmlpLFIrYmxcMmNYJj9CKFZNJlQ+OEhfInIiNSw2RkRBXj5zTXRpSVg4Q3VmWVcxa0sqVlw+Ql1IPSdPKC8hW0FlVSptdDNxRyFKdV9pWmJ1WlIhcFcsYD1bUmBTMVNabmJWJ1tPR19ibC1WP2Y2QF1fVmU1RSpkR2FiV1BVQSJfSSluXiVQdGRSZjcmW2FkXSdUPTwoNGwoXzMtWlM5V0xOaW80b3IyX3FPYDEoZCYvUWZWUy5SRkhsV246OjhdVWpJOmw6dEh1JlJyPUxfJi9TMUFbbUVAaF5sdUw+cnJMUlk3TTw5JG5HK0s8MEBuMFlJayhqaW5qL0Q1XCU6Z0JxV2tZL19eZV41MixvQ1hdbksjXzInV2VWVU4sTTBvbyFEOWxvLEtqYkFKN05BYTUqIk1mYWA0dVojaFdFXyw1UVhYWityYixWPCFVJC5iUXE4MzY5N0xmYl1ZVFxJREdVaCtZUnMwbERrV0goPERRJDBoX0Q4TkhQPDdwYWBSR1duXmBsTjgxZzZpajtyIzZoMFwrIUNkTVQhWzRKXXBBYiReI01OM2MrOVRDSEBQdSpVPmxSXS8hYGc1anNXInQlNVJpOVcwb0RBYDxwQGs/QFspJWRCJUpsQ2pwIkJWWm4nbjRhWDdmZFMpUTFiVChGYytEPTopNTRqYTFaPmwzZD45W2wmTE9sYCtmPiYvO2xcPjVeW1teVUVFYWQhcTJKMyg4KkA6RVlPWFhiIjEyNldfa18jMFU7Ik5FUjRSbSIvbWxZJj9Qc0dRbWpcXWtZRGJRN3EkJWwwWDhnJjUjZ0xLRzFOTz1uWlI4T0dCYzsoM1phbStxKmhEJ083KF8oNiIrJz5OOW06L1BwJExcRjhsYlBcSnJHVHVkc3VhT1lccl1nKUlbMHRBbiVKUmxAWl5xWj1rZDNZdT1rUU07ZzczbyoxOlshQ3VTWEc1XzUzWzU8I05dcWwhdXBYcVdEYFs1X1gxQWUxI145V2xDaG5dVXVKMC48dUoxW0NZQ0heSiUsVzBIcmAoYTNwRiNHPi8mbFlZRlE0P0hmPjZLRSEjMyVnQGJrU2VRK2c6WDdRRTw3b0pISCldYjJdT1lPaUZgaWBnUypITDAtVkc5O2gzMzwmaiVzKCViRF9TMyI9cjo8VCsyT1FyVSRNcmRCQF1xUG5xM0VVZC5IMyEwQSxDVGclRksrTHMkPUhfPVptS148K08zamFPbVxfSyNIQ3JYJjtPQDJpcCY1Ji0oWXI6RzhnU0pzSjRQRTk6JGJpJCt1OmRXKEFXN3VEY1QvKGUnYVohI0skRERVXzxeTGhDKCRnbmpGb1JLaHE4XGUyJz5OPnFPUG8wbiU3OTYiQ1M/KSpRaitNUEBsaVgpOlVmZk4qciNOcChXbSUjZDV0O11JPE04N0daXzo/QHBcVWZbL0QzNS1rcXU2TzYjOWQ/WHB1cGpUfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDkyMiAwMDAwMCBuIAowMDAwMDAwOTgxIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGFjMzk0NWU4NWJhYjM0YjdiYzE1N2RjNDVhNmY3Y2JkPjxhYzM5NDVlODViYWIzNGI3YmMxNTdkYzQ1YTZmN2NiZD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMzU3MQolJUVPRgo=" download="Mudassir-Hussain-Ansari-Resume.pdf"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.6l3.6-3.6L17 11.4l-5 5-5-5L8.4 10 12 13.6V3zM5 19h14v2H5z"/></svg> Download Resume</a>
+  </div>
+  <p class="sidebar-meta">Backend Developer · Indore, India<br/>Python · FastAPI · Flask</p>
+</aside>
 
 <div class="wrap">
 
@@ -644,8 +742,35 @@ html.rv-on .rv.noanim,html.rv-on .rvg.noanim,html.rv-on .rvg.noanim>*{transition
       var el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= 200) cur = id;
     });
-    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-nav") === cur); });
+    navLinks.forEach(function(a){
+      var key = a.getAttribute("data-nav");
+      a.classList.toggle("active", key === cur || (cur === "" && key === "home"));
+    });
   }
+
+  /* ---------- mobile sidebar ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var sidebar = document.getElementById("sidebar");
+  var sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  var sidebarClose = document.getElementById("sidebarClose");
+  var sidebarOpen = false;
+  function setSidebar(open){
+    sidebarOpen = open;
+    if (sidebar) { sidebar.classList.toggle("open", open); sidebar.setAttribute("aria-hidden", open ? "false" : "true"); }
+    if (sidebarBackdrop) sidebarBackdrop.classList.toggle("open", open);
+    if (menuBtn) { menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); }
+    document.body.classList.toggle("nav-open", open);
+    if (open && sidebarClose) { try { sidebarClose.focus({ preventScroll:true }); } catch(e){} }
+    if (!open && menuBtn && window.innerWidth <= 860) { /* keep focus on button for a11y without scrolling */ }
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function(){ setSidebar(!sidebarOpen); });
+  if (sidebarClose) sidebarClose.addEventListener("click", function(){ setSidebar(false); });
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", function(){ setSidebar(false); });
+  if (sidebar) sidebar.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setSidebar(false); });
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sidebarOpen) setSidebar(false); });
+  window.addEventListener("resize", function(){ if (window.innerWidth > 860 && sidebarOpen) setSidebar(false); });
 
   /* ---------- reveal one by one ----------
      An element earns .in ONLY by reaching the viewport:
@@ -924,7 +1049,7 @@ html.rv-on .rv.noanim,html.rv-on .rvg.noanim,html.rv-on .rvg.noanim>*{transition
 
   /* ---------- iOS liquid-glass press ---------- */
   if (!REDUCED) {
-    var SEL = ".btn, .chip, .topnav a, .mobile-nav a, .icon-btn, .c-row, .todo-row .del, .todo-row .t";
+    var SEL = ".btn, .chip, .topnav a, .sidebar-link, .menu-btn, .sidebar-close, .icon-btn, .c-row, .todo-row .del, .todo-row .t";
     document.addEventListener("pointerdown", function(e){
       var el = e.target && e.target.closest ? e.target.closest(SEL) : null;
       if (!el) return;
